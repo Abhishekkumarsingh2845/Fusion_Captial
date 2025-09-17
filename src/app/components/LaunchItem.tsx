@@ -11,7 +11,7 @@ type Props = {
   isFavorite: boolean;
   onPress: () => void;
   onToggleFavorite: () => void;
-  index?: number; // ✅ optional for staggered animation
+  index?: number; 
 };
 
 export default function LaunchItem({
@@ -31,8 +31,8 @@ export default function LaunchItem({
   return (
     <Animatable.View
       animation="fadeInUp"
-      duration={500}
-      delay={index * 100} // ✅ stagger effect if list
+      duration={300}
+      delay={index * 100} 
       useNativeDriver
     >
       <Pressable

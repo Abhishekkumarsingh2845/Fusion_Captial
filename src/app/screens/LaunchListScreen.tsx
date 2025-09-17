@@ -22,6 +22,7 @@ import {
 } from '../../data/repositories/launchRepository';
 import { scaleHeight, scaleWidth } from '../../utlis/responsive';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Color from '../../utlis/Color';
 
 export default function LaunchListScreen() {
   const navigation =
@@ -67,8 +68,8 @@ export default function LaunchListScreen() {
     ({ item, index }: { item: LaunchListItem; index: number }) => (
       <Animatable.View
         animation="fadeInUp"
-        delay={index * 100} // staggered effect
-        duration={500}
+        delay={index * 100} 
+        duration={300}
       >
         <LaunchItem
           item={item}
@@ -92,7 +93,7 @@ export default function LaunchListScreen() {
     return (
       <Animatable.View
         animation="fadeIn"
-        duration={800}
+        duration={300}
         style={styles.center}
       >
         <ActivityIndicator size="large" color="#66fcf1" />
@@ -148,30 +149,31 @@ export default function LaunchListScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0b0c10',
+    backgroundColor: Color.background,
   },
   center: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0b0c10',
+    backgroundColor: Color.background,
   },
   loadingText: {
-    color: '#c5c6c7',
+    color: Color.secondaryText,
     marginTop: scaleHeight(12),
     fontSize: scaleWidth(14),
   },
   empty: {
-    color: '#c5c6c7',
+    color: Color.secondaryText,
     padding: scaleWidth(24),
     fontSize: scaleWidth(14),
   },
   searchInput: {
-    backgroundColor: '#1f2833',
-    color: '#ffffff',
+    backgroundColor: Color.card,
+    color: Color.text,
     margin: scaleWidth(12),
     padding: scaleWidth(12),
     borderRadius: scaleWidth(8),
     fontSize: scaleWidth(14),
   },
 });
+

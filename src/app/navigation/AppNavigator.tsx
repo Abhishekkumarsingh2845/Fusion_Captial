@@ -11,6 +11,7 @@ import SplashScreen from '../screens/SplashScreen';
 import BookmarksScreen from '../screens/BookmarksScreen';
 import { Text, TouchableOpacity } from 'react-native';
 import { scaleHeight, scaleWidth } from '../../utlis/responsive';
+import Color from '../../utlis/Color';
 
 export type RootStackParamList = {
   Launches: undefined;
@@ -25,12 +26,12 @@ const navTheme: Theme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    background: '#0b0c10',
-    text: '#ffffff',
-    primary: '#66fcf1',
-    card: '#1f2833',
-    border: '#1f2833',
-    notification: '#45a29e',
+   background: Color.background,
+    text: Color.text,
+    primary: Color.primary,
+    card: Color.card,
+    border: Color.border,
+    notification: Color.notification,
   },
 };
 
@@ -43,38 +44,36 @@ export default function AppNavigator() {
           component={SplashScreen}
           options={{ headerShown: false }}
         />
-       <Stack.Screen
-  name="Launches"
-  component={LaunchListScreen}
-  options={({ navigation }) => ({
-    title: 'SpaceX Launches',
-    headerRight: () => (
-      <TouchableOpacity
-  style={{
-    marginRight: scaleWidth(12),
-    paddingHorizontal: scaleWidth(10),
-    paddingVertical: scaleHeight(6),
-    backgroundColor: '#1f2833',
-    borderRadius: scaleWidth(6), // radius usually based on width
-  }}
-  onPress={() => navigation.navigate('Bookmarks')}
->
-  <Text
-    style={{
-      color: '#fff',
-      fontWeight: '600',
-      fontSize: scaleWidth(14), // scale font size too
-    }}
-  >
-    ⭐ Bookmarks
-  </Text>
-</TouchableOpacity>
+        <Stack.Screen
+          name="Launches"
+          component={LaunchListScreen}
+          options={({ navigation }) => ({
+            title: 'SpaceX Launches',
+            headerRight: () => (
+              <TouchableOpacity
+                style={{
+                  marginRight: scaleWidth(12),
+                  paddingHorizontal: scaleWidth(10),
+                  paddingVertical: scaleHeight(6),
+                  backgroundColor: '#1f2833',
+                  borderRadius: scaleWidth(6),
+                }}
+                onPress={() => navigation.navigate('Bookmarks')}
+              >
+                <Text
+                  style={{
+                    color: '#fff',
+                    fontWeight: '600',
+                    fontSize: scaleWidth(14),
+                  }}
+                >
+                  ⭐ Bookmarks
+                </Text>
+              </TouchableOpacity>
+            ),
+          })}
+        />
 
-    ),
-  })}
-/>
-
-        
         <Stack.Screen
           name="LaunchDetail"
           component={LaunchDetailScreen}

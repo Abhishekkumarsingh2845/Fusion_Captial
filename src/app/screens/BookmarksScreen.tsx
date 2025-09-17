@@ -20,6 +20,7 @@ import {
 } from '../../data/repositories/launchRepository';
 import { scaleHeight, scaleWidth } from '../../utlis/responsive';
 import * as Animatable from 'react-native-animatable';
+import Color from '../../utlis/Color';
 
 export default function BookmarksScreen() {
   const navigation =
@@ -45,7 +46,7 @@ export default function BookmarksScreen() {
   if (loading) {
     return (
       <Animatable.View animation="fadeIn" style={styles.center}>
-        <ActivityIndicator size="large" color="#66fcf1" />
+        <ActivityIndicator size="large" color={Color.primary} />
         <Animatable.Text
           animation="pulse"
           iterationCount="infinite"
@@ -66,7 +67,7 @@ export default function BookmarksScreen() {
         renderItem={({ item, index }) => (
           <LaunchItem
             item={item}
-            index={index} // ✅ pass index for stagger animations
+            index={index} 
             isFavorite={favorites.has(item.id)}
             onPress={() =>
               navigation.navigate('LaunchDetail', {
@@ -100,21 +101,21 @@ export default function BookmarksScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0b0c10' },
+  container: { flex: 1,  backgroundColor: Color.background },
   center: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0b0c10',
+    backgroundColor: Color.background,
   },
   loadingText: {
-    color: '#c5c6c7',
+   color: Color.secondaryText,
     marginTop: scaleHeight(12),
     fontSize: scaleWidth(16),
     fontWeight: '500',
   },
   empty: {
-    color: '#c5c6c7',
+ color: Color.secondaryText,
     padding: scaleWidth(24),
     fontSize: scaleWidth(14),
   },

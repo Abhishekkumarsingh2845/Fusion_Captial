@@ -13,7 +13,8 @@ import { LaunchDetail } from '../../domain/types';
 import { getLaunchDetailOfflineFirst } from '../../data/repositories/launchRepository';
 import { scaleHeight, scaleWidth } from '../../utlis/responsive';
 import FastImage from 'react-native-fast-image';
-import * as Animatable from 'react-native-animatable'; // ✅ animations
+import * as Animatable from 'react-native-animatable'; 
+import Color from '../../utlis/Color';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LaunchDetail'>;
   const AnimatableScrollView = Animatable.createAnimatableComponent(ScrollView);
@@ -81,7 +82,7 @@ export default function LaunchDetailScreen({ route }: Props) {
   return (
 <AnimatableScrollView
       animation="fadeInUp"
-      duration={600}
+      duration={300}
       style={styles.container}
       contentContainerStyle={styles.content}
     >
@@ -179,44 +180,51 @@ export default function LaunchDetailScreen({ route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0b0c10', padding: scaleWidth(16) },
-  content: { padding: scaleWidth(16), marginBottom: scaleHeight(24) },
+  container: {
+    flex: 1,
+    backgroundColor: Color.background,
+    padding: scaleWidth(16),
+  },
+  content: {
+    padding: scaleWidth(16),
+    marginBottom: scaleHeight(24),
+  },
   patch: {
     width: '100%',
     height: scaleHeight(200),
     marginBottom: scaleHeight(16),
-    borderRadius: 12,
+    borderRadius: scaleWidth(12),
   },
   title: {
-    color: '#ffffff',
+    color: Color.text,
     fontSize: scaleWidth(22),
     fontWeight: '700',
   },
   date: {
-    color: '#c5c6c7',
+    color: Color.secondaryText,
     marginTop: scaleHeight(4),
   },
   status: {
     marginTop: scaleHeight(8),
     fontWeight: '700',
     letterSpacing: 0.3,
-    color: '#66fcf1',
+    color: Color.primary,
   },
   section: {
     marginVertical: scaleHeight(25),
   },
   sectionTitle: {
-    color: '#66fcf1',
+    color: Color.primary,
     fontSize: scaleWidth(16),
     fontWeight: '700',
     marginBottom: scaleHeight(6),
   },
   sectionText: {
-    color: '#c5c6c7',
+    color: Color.secondaryText,
     marginTop: scaleHeight(2),
   },
   link: {
-    color: '#45a29e',
+    color: Color.notification,
     marginTop: scaleHeight(4),
     textDecorationLine: 'underline',
   },
@@ -224,14 +232,15 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0b0c10',
+    backgroundColor: Color.background,
     padding: scaleWidth(20),
   },
   loadingText: {
-    color: '#c5c6c7',
+    color: Color.secondaryText,
     marginTop: scaleHeight(12),
     fontSize: scaleWidth(16),
     fontWeight: '500',
     letterSpacing: 0.3,
   },
 });
+
